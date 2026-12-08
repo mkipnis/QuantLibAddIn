@@ -124,3 +124,39 @@ if(BUILD_DOCS)
         QuantLibXL-docs
     )
 endif()
+
+
+# -----------------------------------------------------------------------
+# Installation
+# -----------------------------------------------------------------------
+
+include(GNUInstallDirs)
+
+set(QuantLibAddin_INSTALL_TARGETS)
+
+foreach(_target IN ITEMS
+    ql_library
+    ohlib
+    ohxllib
+    QuantLibObjects
+    AddinCpp 
+)
+    if(TARGET ${_target})
+        list(APPEND QuantLibAddin_INSTALL_TARGETS ${_target})
+    endif()
+endforeach()
+
+install(
+    TARGETS ${QuantLibAddin_INSTALL_TARGETS}
+    EXPORT QuantLibAddinTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(
+    EXPORT QuantLibAddinTargets
+    FILE QuantLibAddinTargets.cmake
+    NAMESPACE QuantLibAddin::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/QuantLibAddin
+)

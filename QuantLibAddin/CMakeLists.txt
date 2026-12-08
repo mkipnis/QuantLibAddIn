@@ -488,3 +488,15 @@ option(BUILD_DOCS "Add targets to build the HTML documentation with Doxygen" OFF
 if(BUILD_DOCS)
     add_subdirectory(Docs)
 endif()
+
+include(GNUInstallDirs)
+
+install(
+    DIRECTORY .
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/qlo
+    FILES_MATCHING
+    PATTERN "*.hpp"
+    PATTERN "CMakeFiles" EXCLUDE
+    PATTERN "CMakeCache.txt" EXCLUDE
+    PATTERN "build" EXCLUDE
+)

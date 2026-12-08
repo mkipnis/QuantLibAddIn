@@ -263,3 +263,19 @@ option(BUILD_DOCS "Add targets to build the HTML documentation with Doxygen" OFF
 if(BUILD_DOCS)
     add_subdirectory(Docs)
 endif()
+
+include(GNUInstallDirs)
+
+install(
+    TARGETS ohlib
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(
+    DIRECTORY oh/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/oh
+    FILES_MATCHING
+    PATTERN "*.hpp"
+)
